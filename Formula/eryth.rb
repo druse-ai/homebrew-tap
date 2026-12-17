@@ -1,8 +1,8 @@
-# eryth: Metal inference engine for LLMs on Apple Silicon, from druse.ai (github.com/druse-ai/eryth).
+# eryth: Metal inference engine for LLMs on Apple Silicon from druse.ai (github.com/druse-ai/eryth).
 # Builds one native binary from source: the engine with clang++ (Xcode Command Line Tools) and the OpenAI-compatible
 # server (server-rs) with cargo, linked together by build.sh. No Python.
 class Eryth < Formula
-  desc "Metal inference engine for LLMs on Apple Silicon, from druse.ai"
+  desc "Metal inference engine for LLMs on Apple Silicon from druse.ai"
   homepage "https://github.com/druse-ai/eryth"
   url "https://github.com/druse-ai/eryth/archive/refs/tags/v0.2.1.tar.gz"
   sha256 "433f1d742ba501cfe7194d5909603559acf69f253e4b56cd38ea7bf3abfe2aab"
