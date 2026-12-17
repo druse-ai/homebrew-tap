@@ -1,4 +1,4 @@
-# druse-ai Homebrew tap
+# druse.ai Homebrew tap
 
 ```
 brew install druse-ai/tap/eryth
