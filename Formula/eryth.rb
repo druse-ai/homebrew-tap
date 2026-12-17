@@ -14,7 +14,7 @@ class Eryth < Formula
   depends_on "python@3.13"
 
   def install
-    system Formula["python@3.13"].opt_bin/"python3.13", "-m", "venv", libexec
+    system formula_opt_bin("python@3.13")/"python3.13", "-m", "venv", libexec
     # pip builds the wheel (hatch_build.py runs build.sh) and pulls jinja2 and tokenizers wheels from PyPI
     system libexec/"bin/python", "-m", "pip", "install", "--no-cache-dir", "--disable-pip-version-check", buildpath
     bin.install_symlink libexec/"bin/eryth"
