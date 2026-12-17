@@ -1,6 +1,6 @@
 # eryth: Metal inference engine for LLMs on Apple Silicon, from druse.ai (github.com/druse-ai/eryth).
-# Builds the engine from source with clang++ (Xcode Command Line Tools) and installs the `eryth` command
-# (engine + OpenAI-compatible server) into its own Python virtualenv.
+# Builds one native binary from source: the engine with clang++ (Xcode Command Line Tools) and the OpenAI-compatible
+# server (server-rs) with cargo, linked together by build.sh. No Python.
 class Eryth < Formula
   desc "Metal inference engine for LLMs on Apple Silicon, from druse.ai"
   homepage "https://github.com/druse-ai/eryth"
@@ -9,15 +9,13 @@ class Eryth < Formula
   license "MIT"
   head "https://github.com/druse-ai/eryth.git", branch: "main"
 
+  depends_on "rust" => :build
   depends_on arch: :arm64
   depends_on macos: :sequoia # Metal 3.2 kernels
-  depends_on "python@3.13"
 
   def install
-    system formula_opt_bin("python@3.13")/"python3.13", "-m", "venv", libexec
-    # pip builds the wheel (hatch_build.py runs build.sh) and pulls jinja2 and tokenizers wheels from PyPI
-    system libexec/"bin/python", "-m", "pip", "install", "--no-cache-dir", "--disable-pip-version-check", buildpath
-    bin.install_symlink libexec/"bin/eryth"
+    system "./build.sh" # cargo build of server-rs (crates from crates.io, Cargo.lock), then clang++
+    bin.install "build/eryth"
   end
 
   test do
