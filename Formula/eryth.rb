@@ -1,13 +1,13 @@
-# eryth: Metal inference engine for LLMs on Apple Silicon, from smaltine.ai (github.com/smaltine/eryth).
+# eryth: Metal inference engine for LLMs on Apple Silicon, from druse.ai (github.com/druse-ai/eryth).
 # Builds the engine from source with clang++ (Xcode Command Line Tools) and installs the `eryth` command
 # (engine + OpenAI-compatible server) into its own Python virtualenv.
 class Eryth < Formula
-  desc "Metal inference engine for LLMs on Apple Silicon, from smaltine.ai"
-  homepage "https://github.com/smaltine/eryth"
-  url "https://github.com/smaltine/eryth/archive/refs/tags/v0.1.0.tar.gz"
+  desc "Metal inference engine for LLMs on Apple Silicon, from druse.ai"
+  homepage "https://github.com/druse-ai/eryth"
+  url "https://github.com/druse-ai/eryth/archive/refs/tags/v0.1.0.tar.gz"
   sha256 "5cf6eb06952d8bb5486082262e79a77ee819b6f7f7146fd144aaa80f8157fc22"
   license "MIT"
-  head "https://github.com/smaltine/eryth.git", branch: "main"
+  head "https://github.com/druse-ai/eryth.git", branch: "main"
 
   depends_on arch: :arm64
   depends_on macos: :sequoia # Metal 3.2 kernels
