@@ -4,8 +4,8 @@
 class Eryth < Formula
   desc "Metal inference engine for LLMs on Apple Silicon from druse.ai"
   homepage "https://github.com/druse-ai/eryth"
-  url "https://github.com/druse-ai/eryth/archive/refs/tags/v0.2.2.tar.gz"
-  sha256 "0ae1ad0048e8a1855e754fbb2c360d95ddaf71c16edcb107ea372ef472b41dcb"
+  url "https://github.com/druse-ai/eryth/archive/refs/tags/v0.2.3.tar.gz"
+  sha256 "4117c4f62dbd270c41a6fec18954ade64a5dd12ff7316e6cf4abd83d1c661d9e"
   license "MIT"
   head "https://github.com/druse-ai/eryth.git", branch: "main"
 
